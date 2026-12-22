@@ -1,21 +1,87 @@
-@media (max-width: 600px) {
-  body {
-    padding: 8px;
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Célula · estructuras interactivas</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:#f2f5f9;
+    color:#203047;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    padding:28px 16px 40px;
   }
 
-  model-viewer {
-    width: 100%;
-    height: 65vh;
-    min-height: 400px;
+  .cellwrap{
+    width:700px;
+    max-width:100%;
   }
 
-  .HotspotAnnotation {
-    width: 150px;
-    font-size: 11px;
-    padding: 8px;
+  .cellwrap h1{
+    font-size:18px;
+    font-weight:500;
+    margin:0 0 4px;
+    color:#174ea6;
   }
 
-  .HotspotAnnotation strong {
-    font-size: 13px;
+  .cellwrap .sub{
+    font-size:12.5px;
+    color:#6b7c92;
+    margin:0 0 14px;
   }
-}
+
+  .cellwrap .legend{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:12px;
+  }
+
+  .cellwrap .chip{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    font-size:12px;
+    padding:6px 12px;
+    border-radius:999px;
+    border:1px solid #cbd7e6;
+    background:#fff;
+    color:#203047;
+    cursor:pointer;
+    font-family:inherit;
+    font-weight:400;
+    transition:background .15s, border-color .15s, color .15s;
+  }
+  .cellwrap .chip:hover{border-color:#174ea6;background:#eef3fb}
+  .cellwrap .chip.active{border-color:#174ea6;background:#174ea6;color:#fff}
+  .cellwrap .chip b{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:16px;height:16px;border-radius:50%;
+    background:#174ea6;color:#fff;font-size:10px;font-weight:500;
+  }
+  .cellwrap .chip.active b{background:#fff;color:#174ea6}
+
+  .stage{
+    position:relative;
+    width:100%;
+    aspect-ratio:700 / 520;
+    background:#fff;
+    border-radius:14px;
+    overflow:hidden;
+    box-shadow:0 2px 14px #0b234012;
+  }
+  .stage svg{display:block;width:100%;height:100%}
+
+  .hotspot{
+    position:absolute;
+    transform:translate(-50%,-50%);
+    width:28px;height:28px;
+    border-radius:50%;
+    border:2px solid #fff;
+    background:#174ea6;
+    color
