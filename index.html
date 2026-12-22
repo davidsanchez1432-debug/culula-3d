@@ -2,20 +2,83 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Celula Animal 3D</title>
-  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
-</head>
-<body>
-  <h1>Celula Animal 3D</h1>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Célula animal 3D</title>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
 
-  <model-viewer
-    src="./celula_animal.glb"
-    camera-controls
-    auto-rotate
-    ar
-    style="width:100%;height:600px;background:#eeeeee;">
-  </model-viewer>
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  text-align: center;
+  background: #eef4fa;
+}
+h1 { color: #174ea6; }
+
+model-viewer {
+  width: 100%;
+  height: 650px;
+  background: #e8f0fa;
+}
+
+.Hotspot {
+  background: #174ea6;
+  color: white;
+  border: 2px solid white;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.HotspotAnnotation {
+  display: block;
+  white-space: nowrap;
+}
+</style>
+</head>
+
+<body>
+
+<h1>CÉLULA ANIMAL</h1>
+<p>Selecciona los cuadros para identificar sus partes.</p>
+
+<model-viewer
+src="./celula_animal.glb"
+camera-controls
+auto-rotate
+ar
+shadow-intensity="1"
+>
+
+<button class="Hotspot" slot="hotspot-1"
+data-position="-0.9791097070450707m 23.249255882455856m 5.369708260139534m"
+data-normal="8.686874007528721e-7m 0.12186275131730116m 0.9925469610253326m">
+<span class="HotspotAnnotation">Núcleo</span>
+</button>
+
+<button class="Hotspot" slot="hotspot-2"
+data-position="7.764970309476386m 22.875885065326504m 4.467972123896179m"
+data-normal="0.1580474287922575m 0.9864549350696808m 0.04390525400026928m">
+<span class="HotspotAnnotation">Citoplasma</span>
+</button>
+
+<button class="Hotspot" slot="hotspot-3"
+data-position="-8.656735005685627m 20.430508537329512m 12.19953824298117m"
+data-normal="0.7602006476708681m 0.45654335462923035m 0.46223710433573095m">
+<span class="HotspotAnnotation">Mitocondria</span>
+</button>
+
+<button class="Hotspot" slot="hotspot-4"
+data-position="2.099848407206064m 19.63085922900467m 12.21060153481869m"
+data-normal="-0.37112258990205m 0.2740081676744583m -0.8872359028533962m">
+<span class="HotspotAnnotation">Ribosomas</span>
+</button>
+
+</model-viewer>
+
 </body>
 </html>
+
