@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Célula animal 3D interactiva</title>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 24px;
+      font-family: Arial, sans-serif;
+      color: #203047; background: #f2f6fb;
+    }
+    main { max-width: 1050px; margin: auto; }
+    h1 { text-align: center; margin: 0 0 8px; }
+    .intro { text-align: center; margin: 0 0 20px; color: #526477; }
+    model-viewer {
+      width: 100%; height: min(70vh, 680px); min-height: 420px;
+      background: radial-gradient(circle, #ffffff 0%, #e5edf7 100%);
+      border-radius: 18px; box-shadow: 0 8px 28px #1c35501c;
+    }
+    .Hotspot {
+      display: block; border: 0; border-radius: 7px;
+      padding: 7px 10px; background: #174ea6; color: white;
+      font-size: 13px; font-weight: bold; cursor: pointer;
+      box-shadow: 0 2px 8px #0004;
+    }
+    .HotspotAnnotation { white-space: nowrap; }
+    #ar-button {
+      position: absolute; bottom: 16px; right: 16px;
+      padding: 11px 15px; border: 0; border-radius: 8px;
+      background: #174ea6; color: white; font-weight: bold;
+      cursor: pointer;
+    }
+    #ar-prompt { display: none; }
+    .progress-bar { display: block; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; }
+    .update-bar { height: 100%; width: 0; background: #174ea6; }
+    .hide { display: none; }
+    .info {
+      margin-top: 18px; padding: 16px 18px; background: white;
+      border-radius: 12px; line-height: 1.55;
+    }
+    .info h2 { margin: 0 0 8px; font-size: 18px; }
+    .info ul { margin: 0; padding-left: 22px; }
+    @media (max-width: 600px) {
+      body { padding: 12px; }
+      model-viewer { min-height: 360px; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Célula animal en 3D</h1>
+  <p class="intro">Gira el modelo, amplía la imagen y selecciona las etiquetas para explorar sus estructuras.</p>
+
+  <model-viewer
+    src="celula_animal.glb"
+    alt="Modelo tridimensional de una célula animal"
+    ar
+    ar-modes="webxr scene-viewer quick-look"
+    camera-controls
+    tone-mapping="neutral"
+    shadow-intensity="1"
+    exposure="1"
+    auto-rotate
+    auto-rotate-delay="2500"
+    camera-orbit="0deg 75deg auto"
+    interaction-prompt="auto">
+
+    <button class="Hotspot" slot="hotspot-1"
+      data-position="-0.9791097070450707m 23.249255882455856m 5.369708260139534m"
+      data-normal="8.686874007528721e-7m 0.12186275131730116m 0.9925469610253326m"
+      data-visibility-attribute="visible" aria-label="Núcleo">
+      <div class="HotspotAnnotation">Núcleo</div>
+    </button>
+
+    <button class="Hotspot" slot="hotspot-2"
+      data-position="7.764970309476386m 22.875885065326504m 4.467972123896179m"
+      data-normal="0.1580474287922575m 0.9864549350696808m 0.04390525400026928m"
+      data-visibility-attribute="visible" aria-label="Citoplasma">
+      <div class="HotspotAnnotation">Citoplasma</div>
+    </button>
+
+    <button class="Hotspot" slot="hotspot-3"
+      data-position="-8.656735005685627m 20.430508537329512m 12.19953824298117m"
+      data-normal="0.7602006476708681m 0.45654335462923035m 0.46223710433573095m"
+      data-visibility-attribute="visible" aria-label="Mitocondria">
+      <div class="HotspotAnnotation">Mitocondria</div>
+    </button>
+
+    <button class="Hotspot" slot="hotspot-4"
+      data-position="2.099848407206064m 19.63085922900467m 12.21060153481869m"
+      data-normal="-0.37112258990205m 0.2740081676744583m -0.8872359028533962m"
+      data-visibility-attribute="visible" aria-label="Ribosomas">
+      <div class="HotspotAnnotation">Ribosomas</div>
+    </button>
+
+    <div class="progress-bar hide" slot="progress-bar">
+      <div class="update-bar"></div>
+    </div>
+    <button slot="ar-button" id="ar-button">Ver en tu espacio</button>
+    <div id="ar-prompt">
+      <img src="https://modelviewer.dev/shared-assets/icons/hand.png" alt="">
+    </div>
+  </model-viewer>
+
+  <section class="info">
+    <h2>Partes señaladas</h2>
+    <ul>
+      <li><strong>Núcleo:</strong> contiene el material genético y dirige las actividades celulares.</li>
+      <li><strong>Citoplasma:</strong> medio interno donde se encuentran los orgánulos.</li>
+      <li><strong>Mitocondria:</strong> participa en la obtención de energía para la célula.</li>
+      <li><strong>Ribosomas:</strong> realizan la síntesis de proteínas.</li>
+    </ul>
+  </section>
+</main>
+<script>
+  const viewer = document.querySelector('model-viewer');
+  const progress = document.querySelector('.progress-bar');
+  const bar = document.querySelector('.update-bar');
+  viewer.addEventListener('progress', (event) => {
+    bar.style.width = `${event.detail.totalProgress * 100}%`;
+    progress.classList.toggle('hide', event.detail.totalProgress >= 1);
+  });
+</script>
+</body>
+</html>
