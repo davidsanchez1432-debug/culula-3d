@@ -3,45 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Célula · estructuras interactivas</title>
+<title>Célula · estructuras</title>
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
 <style>
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
   body{
     font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    background:#f2f5f9;
-    color:#203047;
-    padding:20px 16px 32px;
-    display:flex;
-    justify-content:center;
+    background:#f2f5f9;color:#203047;
+    min-height:100vh;display:flex;justify-content:center;padding:24px 16px;
   }
 
-  .wrap{width:700px;max-width:100%}
-
-  .wrap h1{font-size:18px;font-weight:500;margin:0 0 4px;color:#174ea6}
-  .wrap .sub{font-size:12.5px;color:#6b7c92;margin:0 0 12px}
-
-  .legend{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-  .chip{
-    display:inline-flex;align-items:center;gap:7px;
-    font-size:12px;padding:6px 12px;border-radius:999px;
-    border:1px solid #cbd7e6;background:#fff;color:#203047;
-    cursor:pointer;font-family:inherit;font-weight:400;
-    transition:background .15s,border-color .15s,color .15s;
-  }
-  .chip:hover{border-color:#174ea6;background:#eef3fb}
-  .chip.active{border-color:#174ea6;background:#174ea6;color:#fff}
-  .chip b{
-    display:inline-flex;align-items:center;justify-content:center;
-    width:16px;height:16px;border-radius:50%;
-    background:#174ea6;color:#fff;font-size:10px;font-weight:500;
-  }
-  .chip.active b{background:#fff;color:#174ea6}
+  .wrap{width:760px;max-width:100%}
+  .wrap h1{font-size:17px;font-weight:500;margin:0 0 12px;color:#174ea6}
 
   model-viewer{
     width:100%;
-    height:520px;
+    height:560px;
     background:#ffffff;
     border-radius:14px;
     box-shadow:0 2px 14px #0b234012;
@@ -49,83 +27,47 @@
     --progress-bar-color:#174ea6;
   }
 
-  /* puntos sobre el modelo */
+  /* marcador: círculo blanco + etiqueta blanca, siempre visibles */
   .hotspot{
-    position:relative;
-    display:block;
-    padding:0;border:0;background:none;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background:none;
+    border:0;
+    padding:0;
     cursor:pointer;
+    font-family:inherit;
+    transform:translateY(-50%);
   }
   .dot{
-    display:flex;align-items:center;justify-content:center;
-    width:28px;height:28px;border-radius:50%;
-    background:#174ea6;color:#fff;
+    flex:0 0 auto;
+    width:26px;height:26px;
+    border-radius:50%;
+    background:#fff;
     border:2px solid #fff;
-    font-size:13px;font-weight:500;font-family:inherit;
-    box-shadow:0 0 0 0 #174ea680;
-    animation:pulse 2.4s infinite;
-    transition:background .15s;
+    box-shadow:0 2px 7px #0003;
+    transition:background .15s,transform .15s;
   }
-  .hotspot:hover .dot{background:#0d2f6b}
-  .hotspot.open .dot{
-    background:#e8552f;
-    animation:none;
-    box-shadow:0 0 0 5px #e8552f2e;
-  }
-  @keyframes pulse{
-    0%{box-shadow:0 0 0 0 #174ea666}
-    70%{box-shadow:0 0 0 12px #174ea600}
-    100%{box-shadow:0 0 0 0 #174ea600}
-  }
-
-  .HotspotAnnotation{
-    display:block;
-    position:absolute;
-    top:-8px;
-    left:34px;
-    width:190px;
-    white-space:normal;
-    background:white;
-    color:#203047;
-    padding:12px;
-    border-radius:10px;
-    text-align:left;
-    font-size:13px;
-    line-height:1.4;
-    box-shadow:0 3px 12px #0004;
-    border:1px solid #dfe7f1;
-    opacity:0;
-    visibility:hidden;
-    transform:translateY(6px) scale(.96);
-    transition:opacity .18s,transform .18s,visibility .18s;
-    z-index:5;
-  }
-  .HotspotAnnotation.left{left:auto;right:34px}
-  .hotspot.open .HotspotAnnotation{opacity:1;visibility:visible;transform:none}
-
-  .HotspotAnnotation strong{
-    display:block;
-    color:#174ea6;
-    font-size:15px;
+  .hotspot:hover .dot{background:#e8f0fa;transform:scale(1.1)}
+  .label{
+    background:#fff;
+    color:#222;
+    font-size:14px;
     font-weight:500;
-    margin-bottom:6px;
+    line-height:1;
+    padding:9px 13px;
+    border-radius:7px;
+    box-shadow:0 2px 8px #0003;
+    white-space:nowrap;
+    transition:opacity .15s;
   }
-  .HotspotAnnotation .fn{
-    display:block;
-    margin-top:7px;
-    padding-top:7px;
-    border-top:1px dashed #dfe7f1;
-    font-size:11.5px;
-    color:#5a6b80;
-  }
+  .hotspot.hide .label{opacity:0}
 
-  .hint{font-size:11.5px;color:#6b7c92;text-align:center;margin:12px 0 0}
-
-  @media (max-width: 600px) {
-    body { padding: 8px; }
-    model-viewer { width: 100%; height: 65vh; min-height: 400px; }
-    .HotspotAnnotation { width: 150px; font-size: 11px; padding: 8px; }
-    .HotspotAnnotation strong { font-size: 13px; }
+  @media (max-width:600px){
+    body{padding:8px}
+    model-viewer{width:100%;height:65vh;min-height:400px}
+    .label{font-size:12px;padding:7px 10px}
+    .dot{width:20px;height:20px}
   }
 </style>
 </head>
@@ -133,68 +75,50 @@
 
 <div class="wrap">
   <h1>Estructuras de la célula</h1>
-  <p class="sub">Modelo 3D · 4 puntos interactivos</p>
-
-  <div class="legend">
-    <button class="chip" data-i="0"><b>1</b>Núcleo</button>
-    <button class="chip" data-i="1"><b>2</b>Citoplasma</button>
-    <button class="chip" data-i="2"><b>3</b>Mitocondria</button>
-    <button class="chip" data-i="3"><b>4</b>Ribosomas</button>
-  </div>
 
   <model-viewer
     id="mv"
     src="celula.glb"
-    alt="Modelo 3D de una célula con puntos interactivos"
+    alt="Modelo 3D de una célula con sus estructuras señaladas"
     camera-controls
-    auto-rotate
-    auto-rotate-delay="800"
-    rotation-per-second="14deg"
-    shadow-intensity="0.6"
+    shadow-intensity="0.7"
     exposure="1"
     touch-action="pan-y"
-    ar
-    ar-modes="webxr scene-viewer quick-look">
+    ar ar-modes="webxr scene-viewer quick-look">
 
-    <button class="hotspot" slot="hotspot-1" data-i="0"
-            data-position="0.02m 0.06m 0.08m" data-normal="0m 0m 1m" aria-label="Núcleo">
-      <span class="dot">1</span>
-      <div class="HotspotAnnotation">
-        <strong>1. Núcleo</strong>
-        Centro de control de la célula. Guarda el ADN y dirige la síntesis de proteínas y la división celular.
-        <span class="fn">Limitado por la envoltura nuclear, con poros que regulan el paso de moléculas.</span>
-      </div>
+    <button class="hotspot" slot="hotspot-nucleo" data-position="0.00m 0.00m 0.10m" data-normal="0m 0m 1m">
+      <span class="dot"></span><span class="label">Núcleo</span>
     </button>
 
-    <button class="hotspot" slot="hotspot-2" data-i="1"
-            data-position="0.10m -0.05m 0.05m" data-normal="0m 0m 1m" aria-label="Citoplasma">
-      <span class="dot">2</span>
-      <div class="HotspotAnnotation">
-        <strong>2. Citoplasma</strong>
-        Medio acuoso donde se alojan los orgánulos y ocurren reacciones metabólicas como la glucólisis.
-        <span class="fn">Formado por citosol rico en agua, sales, enzimas y el citoesqueleto.</span>
-      </div>
+    <button class="hotspot" slot="hotspot-citoplasma" data-position="-0.10m -0.07m 0.07m" data-normal="0m 0m 1m">
+      <span class="dot"></span><span class="label">Citoplasma</span>
     </button>
 
-    <button class="hotspot" slot="hotspot-3" data-i="2"
-            data-position="0.11m 0.07m -0.03m" data-normal="0m 0m 1m" aria-label="Mitocondria">
-      <span class="dot">3</span>
-      <div class="HotspotAnnotation left">
-        <strong>3. Mitocondria</strong>
-        Central energética: produce ATP mediante respiración celular y regula la apoptosis.
-        <span class="fn">Tiene doble membrana; las crestas internas aumentan la superficie de reacción.</span>
-      </div>
+    <button class="hotspot" slot="hotspot-ribosomas" data-position="-0.06m 0.10m 0.06m" data-normal="0m 0m 1m">
+      <span class="dot"></span><span class="label">Ribosomas</span>
     </button>
 
-    <button class="hotspot" slot="hotspot-4" data-i="3"
-            data-position="-0.09m -0.02m 0.06m" data-normal="0m 0m 1m" aria-label="Ribosomas">
-      <span class="dot">4</span>
-      <div class="HotspotAnnotation">
-        <strong>4. Ribosomas</strong>
-        Encargados de la síntesis de proteínas, leyendo el ARN mensajero.
-        <span class="fn">Pueden estar libres en el citosol o unidos al retículo endoplasmático rugoso.</span>
-      </div>
+    <button class="hotspot" slot="hotspot-mitocondria" data-position="0.12m 0.11m 0.04m" data-normal="0m 0m 1m">
+      <span class="dot"></span><span class="label">Mitocondria</span>
     </button>
   </model-viewer>
+</div>
 
-  <p class="hint">P
+<script>
+  // clic en el marcador: oculta/muestra su etiqueta
+  document.querySelectorAll('.hotspot').forEach(function (h) {
+    h.addEventListener('click', function () { h.classList.toggle('hide'); });
+  });
+
+  // aviso visible si el modelo no carga
+  var mv = document.getElementById('mv');
+  mv.addEventListener('error', function () {
+    var box = document.createElement('p');
+    box.textContent = 'No se pudo cargar el modelo. Revisa la ruta del .glb y ábrelo desde un servidor local.';
+    box.style.cssText = 'font-size:12px;color:#b91c1c;margin-top:10px';
+    mv.after(box);
+  });
+</script>
+
+</body>
+</html>
