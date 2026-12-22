@@ -1,124 +1,83 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Célula · estructuras</title>
-<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Célula animal 3D</title>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+
 <style>
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
-  body{
-    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    background:#f2f5f9;color:#203047;
-    min-height:100vh;display:flex;justify-content:center;padding:24px 16px;
-  }
+body {
+  margin: 0;
+  font-family: Arial;
+  text-align: center;
+  background: #eef4fa;
+}
+h1 { color: #174ea6; }
 
-  .wrap{width:760px;max-width:100%}
-  .wrap h1{font-size:17px;font-weight:500;margin:0 0 12px;color:#174ea6}
+model-viewer {
+  width: 100%;
+  height: 650px;
+  background: #e8f0fa;
+}
 
-  model-viewer{
-    width:100%;
-    height:560px;
-    background:#ffffff;
-    border-radius:14px;
-    box-shadow:0 2px 14px #0b234012;
-    --poster-color:#ffffff;
-    --progress-bar-color:#174ea6;
-  }
+.Hotspot {
+  background: #174ea6;
+  color: white;
+  border: 2px solid white;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
 
-  /* marcador: círculo blanco + etiqueta blanca, siempre visibles */
-  .hotspot{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    background:none;
-    border:0;
-    padding:0;
-    cursor:pointer;
-    font-family:inherit;
-    transform:translateY(-50%);
-  }
-  .dot{
-    flex:0 0 auto;
-    width:26px;height:26px;
-    border-radius:50%;
-    background:#fff;
-    border:2px solid #fff;
-    box-shadow:0 2px 7px #0003;
-    transition:background .15s,transform .15s;
-  }
-  .hotspot:hover .dot{background:#e8f0fa;transform:scale(1.1)}
-  .label{
-    background:#fff;
-    color:#222;
-    font-size:14px;
-    font-weight:500;
-    line-height:1;
-    padding:9px 13px;
-    border-radius:7px;
-    box-shadow:0 2px 8px #0003;
-    white-space:nowrap;
-    transition:opacity .15s;
-  }
-  .hotspot.hide .label{opacity:0}
-
-  @media (max-width:600px){
-    body{padding:8px}
-    model-viewer{width:100%;height:65vh;min-height:400px}
-    .label{font-size:12px;padding:7px 10px}
-    .dot{width:20px;height:20px}
-  }
+.HotspotAnnotation {
+  display: block;
+  white-space: nowrap;
+}
 </style>
 </head>
+
 <body>
 
-<div class="wrap">
-  <h1>Estructuras de la célula</h1>
+<h1>CÉLULA ANIMAL</h1>
+<p>Selecciona los cuadros para identificar sus partes.</p>
 
-  <model-viewer
-    id="mv"
-    src="celula.glb"
-    alt="Modelo 3D de una célula con sus estructuras señaladas"
-    camera-controls
-    shadow-intensity="0.7"
-    exposure="1"
-    touch-action="pan-y"
-    ar ar-modes="webxr scene-viewer quick-look">
+<model-viewer
+src="./celula_animal.glb"
+camera-controls
+auto-rotate
+ar
+shadow-intensity="1"
+>
 
-    <button class="hotspot" slot="hotspot-nucleo" data-position="0.00m 0.00m 0.10m" data-normal="0m 0m 1m">
-      <span class="dot"></span><span class="label">Núcleo</span>
-    </button>
+<button class="Hotspot" slot="hotspot-1"
+data-position="-0.9791097070450707m 23.249255882455856m 5.369708260139534m"
+data-normal="8.686874007528721e-7m 0.12186275131730116m 0.9925469610253326m">
+<span class="HotspotAnnotation">Núcleo</span>
+</button>
 
-    <button class="hotspot" slot="hotspot-citoplasma" data-position="-0.10m -0.07m 0.07m" data-normal="0m 0m 1m">
-      <span class="dot"></span><span class="label">Citoplasma</span>
-    </button>
+<button class="Hotspot" slot="hotspot-2"
+data-position="7.764970309476386m 22.875885065326504m 4.467972123896179m"
+data-normal="0.1580474287922575m 0.9864549350696808m 0.04390525400026928m">
+<span class="HotspotAnnotation">Citoplasma</span>
+</button>
 
-    <button class="hotspot" slot="hotspot-ribosomas" data-position="-0.06m 0.10m 0.06m" data-normal="0m 0m 1m">
-      <span class="dot"></span><span class="label">Ribosomas</span>
-    </button>
+<button class="Hotspot" slot="hotspot-3"
+data-position="-8.656735005685627m 20.430508537329512m 12.19953824298117m"
+data-normal="0.7602006476708681m 0.45654335462923035m 0.46223710433573095m">
+<span class="HotspotAnnotation">Mitocondria</span>
+</button>
 
-    <button class="hotspot" slot="hotspot-mitocondria" data-position="0.12m 0.11m 0.04m" data-normal="0m 0m 1m">
-      <span class="dot"></span><span class="label">Mitocondria</span>
-    </button>
-  </model-viewer>
-</div>
+<button class="Hotspot" slot="hotspot-4"
+data-position="2.099848407206064m 19.63085922900467m 12.21060153481869m"
+data-normal="-0.37112258990205m 0.2740081676744583m -0.8872359028533962m">
+<span class="HotspotAnnotation">Ribosomas</span>
+</button>
 
-<script>
-  // clic en el marcador: oculta/muestra su etiqueta
-  document.querySelectorAll('.hotspot').forEach(function (h) {
-    h.addEventListener('click', function () { h.classList.toggle('hide'); });
-  });
-
-  // aviso visible si el modelo no carga
-  var mv = document.getElementById('mv');
-  mv.addEventListener('error', function () {
-    var box = document.createElement('p');
-    box.textContent = 'No se pudo cargar el modelo. Revisa la ruta del .glb y ábrelo desde un servidor local.';
-    box.style.cssText = 'font-size:12px;color:#b91c1c;margin-top:10px';
-    mv.after(box);
-  });
-</script>
+</model-viewer>
 
 </body>
 </html>
